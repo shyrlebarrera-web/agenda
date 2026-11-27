@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shyrle Elaine · Agenda tu cita</title>
+<meta name="description" content="Agenda tu cita de manos y pies en Shyrle Elaine. Elige el servicio, el día y la hora en segundos.">
+<meta property="og:title" content="Shyrle Elaine · Agenda tu cita">
+<meta property="og:description" content="Elige tu servicio, día y hora en segundos.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#160A22">
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#160A22;overflow:hidden}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  .cargando{position:fixed;inset:0;display:grid;place-items:center;color:#E8D9EC;font:16px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div class="cargando">Cargando…</div>
+<iframe id="app" title="Agenda tu cita" allow="clipboard-write"></iframe>
+<script>
+  // Página de entrada: muestra la agenda de reservas a pantalla completa.
+  var URL_APP = 'https://script.google.com/macros/s/AKfycbw10gjH3pxLfX0UsVsCyHsevtVuFs5Fx2AoqJmxriaioN4UzQoQDggGUvpywjNAyoA/exec';
+  document.getElementById('app').src = URL_APP + (location.search || '');
+</script>
+</body>
+</html>

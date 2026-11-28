@@ -9,19 +9,36 @@
 <meta property="og:description" content="Elige tu servicio, día y hora en segundos.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#160A22">
+<link rel="preconnect" href="https://script.google.com">
+<link rel="preconnect" href="https://script.googleusercontent.com">
+<link rel="preconnect" href="https://n-yggyex2t2hraxpichqnluvsfuf7s2vakdqc4ajq-0lu-script.googleusercontent.com">
 <style>
   html,body{margin:0;padding:0;height:100%;background:#160A22;overflow:hidden}
-  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
-  .cargando{position:fixed;inset:0;display:grid;place-items:center;color:#E8D9EC;font:16px system-ui,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;opacity:0;transition:opacity .35s}
+  iframe.listo{opacity:1}
+  .splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+    background:radial-gradient(circle at 20% 10%,rgba(168,85,247,.35),transparent 50%),radial-gradient(circle at 90% 90%,rgba(224,71,138,.3),transparent 50%),#160A22;
+    color:#FBF4F8;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:opacity .35s}
+  .splash.fuera{opacity:0;pointer-events:none}
+  .marca{font-size:30px;font-weight:800;letter-spacing:.02em}
+  .marca small{display:block;text-align:center;font-size:12px;font-weight:600;letter-spacing:.3em;color:#E8B4CF;margin-top:4px}
+  .spin{width:34px;height:34px;border-radius:50%;border:3px solid rgba(255,255,255,.15);border-top-color:#E0478A;animation:g .8s linear infinite}
+  .txt{font-size:15px;color:#C9B6C6}
+  @keyframes g{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<div class="cargando">Cargando…</div>
+<div class="splash" id="splash"><div class="marca">Shyrle Elaine<small>ESTÉTICA INTEGRAL</small></div><div class="spin"></div><div class="txt">Cargando tu agenda…</div></div>
 <iframe id="app" title="Agenda tu cita" allow="clipboard-write"></iframe>
 <script>
-  // Página de entrada: muestra la agenda de reservas a pantalla completa.
+  // Página de entrada: muestra la agenda de reservas a pantalla completa, con una pantalla de carga mientras abre.
   var URL_APP = 'https://script.google.com/macros/s/AKfycbw10gjH3pxLfX0UsVsCyHsevtVuFs5Fx2AoqJmxriaioN4UzQoQDggGUvpywjNAyoA/exec';
-  document.getElementById('app').src = URL_APP + (location.search || '');
+  var f = document.getElementById('app'), s = document.getElementById('splash'), hecho = false;
+  function mostrar(){ if (hecho) return; hecho = true; f.className = 'listo'; s.className = 'splash fuera'; setTimeout(function(){ s.style.display = 'none'; }, 400); }
+  window.addEventListener('message', function(e){ if (e.data === 'shyrle-listo') mostrar(); });
+  f.onload = function(){ setTimeout(mostrar, 1500); };   // otras páginas (cancelar, confirmar…) no avisan: se muestran al cargar
+  setTimeout(mostrar, 12000);
+  f.src = URL_APP + (location.search || '');
 </script>
 </body>
 </html>
